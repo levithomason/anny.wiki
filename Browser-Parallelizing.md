@@ -36,10 +36,12 @@ This produced much better results, but still terrible as you can see.  This is a
 
 ### Potential Benefits
 
-**Freeing up the UI**
+There are still gains and potential performance improvements that can be had from parallelizing in the browser.
+
+#### Freeing up the UI
 There are still some benefits as tasks that are running in parallel do not block the main thread.  This means the browser does not freeze during the large training loop.  That is always good.  If the entire neural net was constructed in a single parallel thread you would gain this benefit.  The time loss would be minimal compared to creating a web worker for every neuron or every activation of every neuron.
 
-**Transferrable Objects**
+#### Transferrable Objects
 Anny was not architecture and code style was intended to serve those just starting with machine learning.  Readability and simplicity were chosen over optimization, flexibility, and scalability. Because of this it does not lend itself as well as it could to parallelization.
 
 I can imagine a different archicture designed from the start to take advantage of blazing fast [Transferrable Objects](https://developers.google.com/web/updates/2011/12/Transferable-Objects-Lightning-Fast?hl=en) that may prove to be useful.  This could avoid structured cloning and message posting entirely.  This might be a fun next build, if there is some valid use case to justify the time.
