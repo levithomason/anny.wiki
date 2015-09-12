@@ -6,7 +6,7 @@ Neuron output values are calculated in series, one at a time.  Browsers now supp
  
 ## Results
 
-The computation time lost managing Web Workers and passing data between them outweighed the gains of calculating neurons in parallel.  It is terribly slower, up to *100 times* slower depending on the method used (instantion was the slowest).
+The computation time lost managing Web Workers and passing data between them outweighed the gains of calculating neurons in parallel.  It is terribly slower, up to *100 times* slower depending on the method used.
 
 ## Approaches
 There are limitations to serialization in the browser using Web Workers.  The salient points to this case were:
@@ -22,13 +22,13 @@ Due to these limitations, the following approaches were attempted.
 
 The first approach was to serialize only the data necessary to calculate the neurons output.  Essentially, this involved making a shallow copy of a nearly complete neuron, including its connections, stringifying its activation and derivative functions, posting that to a worker for calculation, and receiving the result back.
 
-This allowed neurons to be calculated in parallel.  Though, as you can imagine, the time required to serialize the neuron and all of its immediate connections was cumbersome.  The result was a much slower training session that a single threaded approach.  On average, training an OR gate with this method took ~16 seconds.  Compared to ~45ms when done in series.
+This allowed neurons to be calculated in parallel.  Though, as you can imagine, the time required to serialize the neuron and all of its immediate connections was cumbersome.  The result was a much slower training session that a single threaded approach.  On average, training an OR gate with this method took ~16 seconds.  Compared to ~45ms when done in series. Note, this was done using paralle.js.
 
 The branch that implemented this is available here: https://github.com/dev-coop/anny/tree/feature/parallelize
 
 ### Instantiation
 
-The next logical question was, "Hey, what if the entire neuron class lived in the worker already?"  This avoids having to serialize an entire neuron and all of its connections for every activation.  The entire neuron class would just live in a web worker to start with.  To activate it, you could simply post its input as a message.
+The next logical question was, "Hey, what if the entire neuron class lived in the worker already?"  This avoids having to serialize an entire neuron and all of its connections for every activation.  The entire neuron class would just live in a web worker to start with.  To activate it, you could simply post its input as a message.  Also, we just use vanilla Web Workers this time, to remove as much overhead as possible.
 
 An example can be seen here: https://github.com/levithomason/worker-test
 
