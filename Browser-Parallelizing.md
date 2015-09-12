@@ -16,7 +16,7 @@ There are limitations to serialization in the browser using Web Workers.  The sa
 
 Due to these limitations, the following approaches were attempted.
 
->Serializing and message posting had to happen every time every neuron was activated.  A simple OR gate has a minimum of 4 neurons (2 inputs, 1 bias, 1 output).  Anny trains an OR gate to an error of 0.001 reliably in ~65 epochs.  That is, it takes ~65 cycles through the 4 possible input combinations of an OR gate to learn to approximate its function.  So, 4 neurons * 4 input combinations * 65 epochs = 1040 Web Workers, serialized neurons, and 2080 messages posted (1 in, 1 out).
+>Serializing and message posting had to happen every time every neuron was activated.  A simple OR gate has a minimum of 4 neurons (2 inputs, 1 bias, 1 output).  Anny trains an OR gate to an error of 0.001 reliably in ~65 epochs.  That is, it takes ~250 cycles through the 4 possible input combinations of an OR gate to learn to approximate its function.  So, 4 neurons * 4 input combinations * 65 epochs = 4000 Web Workers, serialized neurons, and 8000 messages posted (1 in, 1 out).
 
 ### Serializing
 
